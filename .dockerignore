@@ -1,0 +1,6 @@
+node_modules
+dist
+.git
+.norka
+*.html
+!index.html

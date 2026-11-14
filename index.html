@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Раскадровка — редактор GIF в браузере</title>
+<meta name="description" content="Разверните GIF, сделайте бумеранг, поменяйте скорость и порядок кадров. Всё обрабатывается в браузере.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+</head>
+<body>
+<!-- scarlab-sprite -->
+
+<div class="app h-full max-w-310 mx-auto px-4 pt-2.5 pb-3 grid grid-rows-[auto_minmax(0,1fr)_auto_auto] grid-cols-[minmax(0,1fr)] gap-2.5 mobile:px-[10px] mobile:pt-2 mobile:pb-[10px] mobile:gap-2">
+  <header class="top flex items-center gap-[10px] min-w-0">
+    <div class="logo flex items-center gap-2 mr-auto min-w-0">
+      <div class="mark"><svg class="i"><use href="#i-film"/></svg></div>
+      <div>
+        <h1>Раскадровка</h1>
+        <span class="by">на основе <a href="https://www.npmjs.com/package/@la-moore/gif" target="_blank" rel="noopener">@la-moore/gif</a></span>
+      </div>
+    </div>
+    <label class="btn" title="Открыть изображения или GIF"><svg class="i"><use href="#i-upload"/></svg><span class="hide-sm">Открыть</span><input type="file" id="file2" accept="image/*" multiple class="sr-only"></label>
+    <button class="btn primary" id="renderBtn" disabled><i class="fillbar" id="bar"></i><svg class="i"><use href="#i-download"/></svg><span id="renderLbl">Сохранить GIF</span></button>
+  </header>
+
+  <section class="stage relative min-h-0 rounded-xl overflow-hidden bg-[var(--check-a)] grid place-items-center" id="stage" aria-label="Превью">
+    <div class="drop text-center p-6 grid justify-items-center gap-3 rounded-xl m-4 max-w-95" id="empty">
+      <div class="big"><svg class="i"><use href="#i-upload"/></svg></div>
+      <h2>Перетащите изображения или GIF сюда</h2>
+      <p>Файл не загружается на сервер — всё происходит в браузере.</p>
+      <div class="row flex gap-2 flex-wrap justify-center">
+        <label class="btn primary"><svg class="i"><use href="#i-file"/></svg><span>Выбрать файлы</span><input type="file" id="file" accept="image/*" multiple class="sr-only"></label>
+        <button class="btn" id="sample"><svg class="i"><use href="#i-spark"/></svg>Пример</button>
+      </div>
+    </div>
+    <canvas id="preview" hidden></canvas>
+    <div class="badge absolute left-3 top-3 rounded-full p-[4px_10px] text-[13px] text-[var(--muted)] tabular-nums flex gap-1.5 items-center" id="badge" hidden></div>
+  </section>
+
+  <nav class="tools off rounded-xl p-1.5" id="tools" aria-label="Управление воспроизведением">
+    <div class="playback-panel" id="playbackPanel">
+      <button class="tb round" id="playBtn" title="Пауза" aria-label="Пауза"><svg class="i fill" id="playIcon"><use href="#i-pause"/></svg></button>
+      <div class="sep"></div>
+      <input type="range" id="playbackSeek" class="playback-seek" min="0" max="0" value="0" step="1" aria-label="Позиция воспроизведения">
+      <span class="playback-time" id="playbackTime">0,0 / 0,0 с</span>
+      <div class="sep"></div>
+      <button class="tb" id="settingsBtn" aria-expanded="false" aria-controls="settingsPanel" title="Настройки"><svg class="i"><use href="#i-settings"/></svg><span class="lbl">Настройки</span></button>
+    </div>
+    <div class="settings-panel" id="settingsPanel" hidden>
+    <div class="settings-controls">
+    <div role="group" aria-label="Режим" id="modeSeg" class="flex gap-1 flex-none">
+      <button class="tb" data-mode="loop" aria-pressed="true" title="Как есть"><svg class="i"><use href="#i-loop"/></svg><span class="lbl">Как есть</span></button>
+      <button class="tb" data-mode="reverse" aria-pressed="false" title="Задом наперёд"><svg class="i"><use href="#i-reverse"/></svg><span class="lbl">Назад</span></button>
+      <button class="tb" data-mode="bounce" aria-pressed="false" title="Бумеранг: вперёд и назад"><svg class="i"><use href="#i-bounce"/></svg><span class="lbl">Бумеранг</span></button>
+    </div>
+    <div class="sep w-px self-stretch flex-none m-[4px_2px]"></div>
+    <div class="stepper inline-flex items-center gap-0.5 flex-none" title="Скорость">
+      <span class="lead"><svg class="i"><use href="#i-gauge"/></svg></span>
+      <button class="tb round" id="slower" aria-label="Медленнее"><svg class="i"><use href="#i-minus"/></svg></button>
+      <span class="val" id="speedVal" aria-live="polite">1×</span>
+      <button class="tb round" id="faster" aria-label="Быстрее"><svg class="i"><use href="#i-plus"/></svg></button>
+    </div>
+    <div class="sep w-px self-stretch flex-none m-[4px_2px]"></div>
+    <div class="stepper inline-flex items-center gap-0.5 flex-none" title="Размер">
+      <span class="lead"><svg class="i"><use href="#i-resize"/></svg></span>
+      <button class="tb round" id="smaller" aria-label="Меньше"><svg class="i"><use href="#i-minus"/></svg></button>
+      <span class="val" id="scaleVal" aria-live="polite">100%</span>
+      <button class="tb round" id="bigger" aria-label="Больше"><svg class="i"><use href="#i-plus"/></svg></button>
+    </div>
+    <div class="sep w-px self-stretch flex-none m-[4px_2px]"></div>
+    <button class="tb" id="smooth" aria-pressed="true" title="Сглаживание цветов: убирает полосы на градиентах"><svg class="i"><use href="#i-palette"/></svg><span class="lbl">Сглаживание</span></button>
+    </div>
+    <button class="tb round" id="closeSettings" title="Вернуться к воспроизведению" aria-label="Закрыть настройки"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+  </nav>
+
+  <section class="film rounded-xl p-[14px_10px] relative text-[var(--film-ink)]" aria-label="Кадры">
+    <div class="film-bar off flex items-center gap-1 mx-[2px] mt-0 mb-2" id="filmBar">
+      <h2 class="film-title">Кадры <span class="film-count" id="frameCount"></span></h2>
+      <div class="film-actions" role="group" aria-label="Действия с кадрами">
+      <label class="fb" title="Добавить кадры из картинок или GIF"><svg class="i"><use href="#i-plus"/></svg><span class="lbl">Добавить</span><input type="file" id="addFile" accept="image/*" multiple class="sr-only"></label>
+      <button class="fb" id="dupBtn" disabled title="Дублировать выбранный кадр"><svg class="i"><use href="#i-copy"/></svg><span class="lbl">Копия</span></button>
+      <button class="fb" id="delBtn" disabled title="Удалить выбранный кадр (Delete)"><svg class="i"><use href="#i-trash"/></svg><span class="lbl">Удалить</span></button>
+      </div>
+    </div>
+    <div class="frames flex gap-2 overflow-x-auto p-0.5" id="frames"><div class="film-empty text-[var(--film-muted)] py-[22px] px-[6px] text-[14px] flex gap-2 items-center"><svg class="i"><use href="#i-layers"/></svg>Перетащите изображения или GIF сюда — здесь появятся кадры</div></div>
+  </section>
+</div>
+
+<dialog id="resultDlg" aria-labelledby="resTitle">
+  <div class="dlg">
+    <header><h2 id="resTitle">GIF готов</h2><button class="btn icon" data-close aria-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button></header>
+    <div class="body">
+      <div class="out rounded-[10px] overflow-hidden bg-[var(--check-a)] grid place-items-center"><img id="outImg" alt="Готовый GIF"></div>
+      <div class="chips flex gap-2 flex-wrap mt-3" id="chips"></div>
+    </div>
+    <footer>
+      <span class="note text-[13px] text-[var(--muted)] mr-auto" id="saveNote"></span>
+      <button class="btn primary" id="saveBtn"><svg class="i"><use href="#i-download"/></svg><span>Скачать</span></button>
+    </footer>
+  </div>
+</dialog>
+
+<section class="developer" aria-labelledby="devTitle">
+  <div class="developer-content">
+    <header><h2 id="devTitle">Как это сделано</h2></header>
+    <div class="body">
+      <p>Раскадровка работает на <a href="https://www.npmjs.com/package/@la-moore/gif" target="_blank" rel="noopener">@la-moore/gif</a> — TypeScript-библиотеке для чтения и записи GIF в браузере. Палитра подбирается в веб-воркерах, а «назад» и «бумеранг» — это одна опция.</p>
+      <div class="install flex items-center gap-2 m-[0_0_12px] rounded-lg p-[4px_4px_4px_12px]"><span>npm i @la-moore/gif</span><button class="btn" id="copyInstall">Копировать</button></div>
+<pre class="code"><code id="devCode" class="language-javascript">import { GifReader, GifWriter } from '@la-moore/gif'
+
+const reader = new GifReader()
+await reader.loadBlob(file)
+
+const gif = new GifWriter({
+  width: reader.width,
+  height: reader.height,
+  playbackMode: 'bounce', // или 'reverse'
+})
+
+reader.forEach((frame, i, rgba) =&gt; {
+  const image = new ImageData(rgba, reader.width, reader.height)
+  gif.addFrameImageData(image, { delay: frame.delay * 10 })
+})
+
+gif.getBlobGIF((blob) =&gt; {
+  img.src = URL.createObjectURL(blob)
+})</code></pre>
+    </div>
+    <footer>
+      <a class="btn" href="https://github.com/la-moore/gif" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.npmjs.com/package/@la-moore/gif" target="_blank" rel="noopener">npm</a>
+    </footer>
+  </div>
+</section>
+
+<div class="toast fixed left-[50%] bottom-[calc(18px_+_env(safe-area-inset-bottom,_0px))] text-[var(--bg)] p-[8px_14px] rounded-lg text-[14px] opacity-0 pointer-events-none z-[5]" id="toast" role="status"></div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
