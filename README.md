@@ -27,7 +27,7 @@
 
 ## Локальный запуск
 
-Понадобятся Node.js 20.19+ из ветки 20 или Node.js 22.12+ и npm. Выполните команды в каталоге проекта:
+Понадобятся Node.js 22.12+ из ветки 22 и npm. Выполните команды в каталоге проекта:
 
 ```bash
 npm ci
@@ -47,16 +47,11 @@ npm run preview
 
 Для публикации разместите содержимое `dist/` на статическом хостинге. По умолчанию сборка рассчитана на корень домена. Если сайт будет доступен по вложенному пути, задайте его через `base` в `vite.config.js` перед сборкой, например `base: '/gif-editor/'`.
 
-### Docker
+### Coolify (Railpack)
 
-В проекте есть многоэтапная сборка: Node.js собирает приложение, Nginx раздаёт готовые файлы.
+Проект собирается Railpack без дополнительной настройки: он находит Vite по `package.json`, ставит Node.js из поля `engines`, выполняет `npm ci` и `npm run build`, а содержимое `dist/` раздаёт через Caddy с переадресацией всех путей на `index.html`.
 
-```bash
-docker build -t raskadrovka .
-docker run --rm -p 8080:80 raskadrovka
-```
-
-Приложение будет доступно по адресу `http://localhost:8080`.
+В Coolify выберите Build Pack **Railpack** и укажите порт `80` в поле Ports Exposes.
 
 ## Технологии
 
@@ -73,10 +68,7 @@ src/main.js              Логика редактора, предпросмот
 src/styles.css           Стили интерфейса
 index.html               Разметка приложения
 public/                  Статические файлы
-vite.config.js           Настройки сборки и Web Workers
-vite-plugin-scarlab.js   Сборка SVG-спрайта иконок
-Dockerfile               Сборка Docker-образа
-nginx.conf               Настройки раздачи сайта
+vite.config.js           Настройки сборки, Web Workers и иконок
 ```
 
 ## Особенности работы

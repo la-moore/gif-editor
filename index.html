@@ -9,29 +9,27 @@
 
 </head>
 <body>
-<!-- scarlab-sprite -->
-
 <div class="app h-full max-w-310 mx-auto px-4 pt-2.5 pb-3 grid grid-rows-[auto_minmax(0,1fr)_auto_auto] grid-cols-[minmax(0,1fr)] gap-2.5 mobile:px-[10px] mobile:pt-2 mobile:pb-[10px] mobile:gap-2">
   <header class="top flex items-center gap-[10px] min-w-0">
     <div class="logo flex items-center gap-2 mr-auto min-w-0">
-      <div class="mark"><svg class="i"><use href="#i-film"/></svg></div>
+      <div class="mark"><i data-scarlab="film" data-style="outline" class="i"></i></div>
       <div>
         <h1>Раскадровка</h1>
         <span class="by">на основе <a href="https://www.npmjs.com/package/@la-moore/gif" target="_blank" rel="noopener">@la-moore/gif</a></span>
       </div>
     </div>
-    <label class="btn" title="Открыть изображения или GIF"><svg class="i"><use href="#i-upload"/></svg><span class="hide-sm">Открыть</span><input type="file" id="file2" accept="image/*" multiple class="sr-only"></label>
-    <button class="btn primary" id="renderBtn" disabled><i class="fillbar" id="bar"></i><svg class="i"><use href="#i-download"/></svg><span id="renderLbl">Сохранить GIF</span></button>
+    <label class="btn" title="Открыть изображения или GIF"><i data-scarlab="upload" class="i"></i><span class="hide-sm">Открыть</span><input type="file" id="file2" accept="image/*" multiple class="sr-only"></label>
+    <button class="btn primary" id="renderBtn" disabled><i class="fillbar" id="bar"></i><i data-scarlab="download" class="i"></i><span id="renderLbl">Сохранить GIF</span></button>
   </header>
 
   <section class="stage relative min-h-0 rounded-xl overflow-hidden bg-[var(--check-a)] grid place-items-center" id="stage" aria-label="Превью">
     <div class="drop text-center p-6 grid justify-items-center gap-3 rounded-xl m-4 max-w-95" id="empty">
-      <div class="big"><svg class="i"><use href="#i-upload"/></svg></div>
+      <div class="big"><i data-scarlab="upload" class="i"></i></div>
       <h2>Перетащите изображения или GIF сюда</h2>
       <p>Файл не загружается на сервер — всё происходит в браузере.</p>
       <div class="row flex gap-2 flex-wrap justify-center">
-        <label class="btn primary"><svg class="i"><use href="#i-file"/></svg><span>Выбрать файлы</span><input type="file" id="file" accept="image/*" multiple class="sr-only"></label>
-        <button class="btn" id="sample"><svg class="i"><use href="#i-spark"/></svg>Пример</button>
+        <label class="btn primary"><i data-scarlab="document" data-style="outline" class="i"></i><span>Выбрать файлы</span><input type="file" id="file" accept="image/*" multiple class="sr-only"></label>
+        <button class="btn" id="sample"><i data-scarlab="sparkles" data-style="outline" class="i"></i>Пример</button>
       </div>
     </div>
     <canvas id="preview" hidden></canvas>
@@ -40,38 +38,38 @@
 
   <nav class="tools off rounded-xl p-1.5" id="tools" aria-label="Управление воспроизведением">
     <div class="playback-panel" id="playbackPanel">
-      <button class="tb round" id="playBtn" title="Пауза" aria-label="Пауза"><svg class="i fill" id="playIcon"><use href="#i-pause"/></svg></button>
+      <button class="tb round" id="playBtn" title="Пауза" aria-label="Пауза"><i data-scarlab="pause-lg" data-style="solid" id="playIcon" class="i"></i></button>
       <div class="sep"></div>
       <input type="range" id="playbackSeek" class="playback-seek" min="0" max="0" value="0" step="1" aria-label="Позиция воспроизведения">
       <span class="playback-time" id="playbackTime">0,0 / 0,0 с</span>
       <div class="sep"></div>
-      <button class="tb" id="settingsBtn" aria-expanded="false" aria-controls="settingsPanel" title="Настройки"><svg class="i"><use href="#i-settings"/></svg><span class="lbl">Настройки</span></button>
+      <button class="tb" id="settingsBtn" aria-expanded="false" aria-controls="settingsPanel" title="Настройки"><i data-scarlab="sliders-horizontal" data-style="outline" class="i"></i><span class="lbl">Настройки</span></button>
     </div>
     <div class="settings-panel" id="settingsPanel" hidden>
     <div class="settings-controls">
     <div role="group" aria-label="Режим" id="modeSeg" class="flex gap-1 flex-none">
-      <button class="tb" data-mode="loop" aria-pressed="true" title="Как есть"><svg class="i"><use href="#i-loop"/></svg><span class="lbl">Как есть</span></button>
-      <button class="tb" data-mode="reverse" aria-pressed="false" title="Задом наперёд"><svg class="i"><use href="#i-reverse"/></svg><span class="lbl">Назад</span></button>
-      <button class="tb" data-mode="bounce" aria-pressed="false" title="Бумеранг: вперёд и назад"><svg class="i"><use href="#i-bounce"/></svg><span class="lbl">Бумеранг</span></button>
+      <button class="tb" data-mode="loop" aria-pressed="true" title="Как есть"><i data-scarlab="replace" class="i"></i><span class="lbl">Как есть</span></button>
+      <button class="tb" data-mode="reverse" aria-pressed="false" title="Задом наперёд"><i data-scarlab="arrow-turn-left" class="i"></i><span class="lbl">Назад</span></button>
+      <button class="tb" data-mode="bounce" aria-pressed="false" title="Бумеранг: вперёд и назад"><i data-scarlab="switch-horizontal" class="i"></i><span class="lbl">Бумеранг</span></button>
     </div>
     <div class="sep w-px self-stretch flex-none m-[4px_2px]"></div>
     <div class="stepper inline-flex items-center gap-0.5 flex-none" title="Скорость">
-      <span class="lead"><svg class="i"><use href="#i-gauge"/></svg></span>
-      <button class="tb round" id="slower" aria-label="Медленнее"><svg class="i"><use href="#i-minus"/></svg></button>
+      <span class="lead"><i data-scarlab="gauge" data-style="outline" class="i"></i></span>
+      <button class="tb round" id="slower" aria-label="Медленнее"><i data-scarlab="minus-lg" class="i"></i></button>
       <span class="val" id="speedVal" aria-live="polite">1×</span>
-      <button class="tb round" id="faster" aria-label="Быстрее"><svg class="i"><use href="#i-plus"/></svg></button>
+      <button class="tb round" id="faster" aria-label="Быстрее"><i data-scarlab="plus-lg" class="i"></i></button>
     </div>
     <div class="sep w-px self-stretch flex-none m-[4px_2px]"></div>
     <div class="stepper inline-flex items-center gap-0.5 flex-none" title="Размер">
-      <span class="lead"><svg class="i"><use href="#i-resize"/></svg></span>
-      <button class="tb round" id="smaller" aria-label="Меньше"><svg class="i"><use href="#i-minus"/></svg></button>
+      <span class="lead"><i data-scarlab="expand" class="i"></i></span>
+      <button class="tb round" id="smaller" aria-label="Меньше"><i data-scarlab="minus-lg" class="i"></i></button>
       <span class="val" id="scaleVal" aria-live="polite">100%</span>
-      <button class="tb round" id="bigger" aria-label="Больше"><svg class="i"><use href="#i-plus"/></svg></button>
+      <button class="tb round" id="bigger" aria-label="Больше"><i data-scarlab="plus-lg" class="i"></i></button>
     </div>
     <div class="sep w-px self-stretch flex-none m-[4px_2px]"></div>
-    <button class="tb" id="smooth" aria-pressed="true" title="Сглаживание цветов: убирает полосы на градиентах"><svg class="i"><use href="#i-palette"/></svg><span class="lbl">Сглаживание</span></button>
+    <button class="tb" id="smooth" aria-pressed="true" title="Сглаживание цветов: убирает полосы на градиентах"><i data-scarlab="palette" data-style="outline" class="i"></i><span class="lbl">Сглаживание</span></button>
     </div>
-    <button class="tb round" id="closeSettings" title="Вернуться к воспроизведению" aria-label="Закрыть настройки"><svg class="i"><use href="#i-x"/></svg></button>
+    <button class="tb round" id="closeSettings" title="Вернуться к воспроизведению" aria-label="Закрыть настройки"><i data-scarlab="x-lg" class="i"></i></button>
     </div>
   </nav>
 
@@ -79,25 +77,25 @@
     <div class="film-bar off flex items-center gap-1 mx-[2px] mt-0 mb-2" id="filmBar">
       <h2 class="film-title">Кадры <span class="film-count" id="frameCount"></span></h2>
       <div class="film-actions" role="group" aria-label="Действия с кадрами">
-      <label class="fb" title="Добавить кадры из картинок или GIF"><svg class="i"><use href="#i-plus"/></svg><span class="lbl">Добавить</span><input type="file" id="addFile" accept="image/*" multiple class="sr-only"></label>
-      <button class="fb" id="dupBtn" disabled title="Дублировать выбранный кадр"><svg class="i"><use href="#i-copy"/></svg><span class="lbl">Копия</span></button>
-      <button class="fb" id="delBtn" disabled title="Удалить выбранный кадр (Delete)"><svg class="i"><use href="#i-trash"/></svg><span class="lbl">Удалить</span></button>
+      <label class="fb" title="Добавить кадры из картинок или GIF"><i data-scarlab="plus-lg" class="i"></i><span class="lbl">Добавить</span><input type="file" id="addFile" accept="image/*" multiple class="sr-only"></label>
+      <button class="fb" id="dupBtn" disabled title="Дублировать выбранный кадр"><i data-scarlab="duplicate" data-style="outline" class="i"></i><span class="lbl">Копия</span></button>
+      <button class="fb" id="delBtn" disabled title="Удалить выбранный кадр (Delete)"><i data-scarlab="trash" data-style="outline" class="i"></i><span class="lbl">Удалить</span></button>
       </div>
     </div>
-    <div class="frames flex gap-2 overflow-x-auto p-0.5" id="frames"><div class="film-empty text-[var(--film-muted)] py-[22px] px-[6px] text-[14px] flex gap-2 items-center"><svg class="i"><use href="#i-layers"/></svg>Перетащите изображения или GIF сюда — здесь появятся кадры</div></div>
+    <div class="frames flex gap-2 overflow-x-auto p-0.5" id="frames"><div class="film-empty text-[var(--film-muted)] py-[22px] px-[6px] text-[14px] flex gap-2 items-center"><i data-scarlab="layers" data-style="outline" class="i"></i>Перетащите изображения или GIF сюда — здесь появятся кадры</div></div>
   </section>
 </div>
 
 <dialog id="resultDlg" aria-labelledby="resTitle">
   <div class="dlg">
-    <header><h2 id="resTitle">GIF готов</h2><button class="btn icon" data-close aria-label="Закрыть"><svg class="i"><use href="#i-x"/></svg></button></header>
+    <header><h2 id="resTitle">GIF готов</h2><button class="btn icon" data-close aria-label="Закрыть"><i data-scarlab="x-lg" class="i"></i></button></header>
     <div class="body">
       <div class="out rounded-[10px] overflow-hidden bg-[var(--check-a)] grid place-items-center"><img id="outImg" alt="Готовый GIF"></div>
       <div class="chips flex gap-2 flex-wrap mt-3" id="chips"></div>
     </div>
     <footer>
       <span class="note text-[13px] text-[var(--muted)] mr-auto" id="saveNote"></span>
-      <button class="btn primary" id="saveBtn"><svg class="i"><use href="#i-download"/></svg><span>Скачать</span></button>
+      <button class="btn primary" id="saveBtn"><i data-scarlab="download" class="i"></i><span>Скачать</span></button>
     </footer>
   </div>
 </dialog>

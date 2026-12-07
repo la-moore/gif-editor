@@ -2,6 +2,7 @@ import { GifReader, GifWriter } from '@la-moore/gif'
 import Sortable from 'sortablejs'
 import hljs from 'highlight.js/lib/core'
 import javascript from 'highlight.js/lib/languages/javascript'
+import { replace } from '@scarlab-icons/js'
 import './styles.css'
 
 hljs.registerLanguage('javascript', javascript);
@@ -18,8 +19,25 @@ var $ = function (id) { return document.getElementById(id); };
 var stage = $('stage'), preview = $('preview'), pctx = preview.getContext('2d');
 var framesEl = $('frames'), renderBtn = $('renderBtn'), bar = $('bar');
 
-function icon(name, cls) {
-  return '<svg class="i' + (cls ? ' ' + cls : '') + '"><use href="#i-' + name + '"/></svg>';
+// Иконки, которые вставляются из JS. Имена стоят рядом с data-scarlab,
+// чтобы @scarlab-icons/unplugin нашёл их при сборке и положил в бандл.
+var ICONS = {
+  eye: 'data-scarlab="eye" data-style="outline"',
+  eyeoff: 'data-scarlab="eye-off" data-style="outline"',
+  left: 'data-scarlab="chevron-left-lg"',
+  right: 'data-scarlab="chevron-right-lg"',
+  clock: 'data-scarlab="clock" data-style="outline"',
+  layers: 'data-scarlab="layers" data-style="outline"',
+  resize: 'data-scarlab="expand"',
+  file: 'data-scarlab="document" data-style="outline"',
+  play: 'data-scarlab="play-lg" data-style="solid"',
+  pause: 'data-scarlab="pause-lg" data-style="solid"'
+};
+var iconTpl = document.createElement('template');
+function icon(name, attrs) {
+  iconTpl.innerHTML = '<i ' + ICONS[name] + ' class="i"' + (attrs ? ' ' + attrs : '') + '></i>';
+  replace({}, iconTpl.content);
+  return iconTpl.innerHTML;
 }
 var toastT;
 function toast(msg) {
@@ -319,7 +337,7 @@ function restartPlayback() {
 }
 function setPlaying(on) {
   state.playing = on;
-  $('playIcon').innerHTML = '<use href="#i-' + (on ? 'pause' : 'play') + '"/>';
+  $('playIcon').outerHTML = icon(on ? 'pause' : 'play', 'id="playIcon"');
   var b = $('playBtn'); b.title = on ? 'Пауза' : 'Играть'; b.setAttribute('aria-label', b.title);
   clearTimeout(timer);
   if (on) { state.sel = null; framesEl.querySelectorAll('.cell.sel').forEach(function (c) { c.classList.remove('sel'); }); updateFrameActions(); tick(); }
